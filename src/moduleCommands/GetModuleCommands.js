@@ -10,16 +10,22 @@ import miragef1 from "./miragef1";
 import uh60l from "./uh60l";
 import hercules from "./Hercules";
 import oh58d from "./oh58d";
+import ch47f from "./ch47f";
+import sa342 from "./sa342";
 
 export default function getModuleCommands(module, waypoints, buttonExtraDelay) {
   switch (module) {
-    case "F-15ESE_pilotA":
-    case "F-15ESE_wsoA":
-    case "F-15ESE_pilotB":
-    case "F-15ESE_wsoB":
-      f15e.slotVariant = module;
-      f15e.extraDelay = buttonExtraDelay;
-      return f15e.createButtonCommands(waypoints);
+    case "F-15ESE_pilotAJDAM":
+      case "F-15ESE_wsoAJDAM":
+      case "F-15ESE_pilotBJDAM":
+      case "F-15ESE_wsoBJDAM":
+      case "F-15ESE_pilotANOJDAM":
+      case "F-15ESE_wsoANOJDAM":
+      case "F-15ESE_pilotBNOJDAM":
+      case "F-15ESE_wsoBNOJDAM":
+        f15e.slotVariant = module;
+        f15e.extraDelay = buttonExtraDelay;
+        return f15e.createButtonCommands(waypoints);
     case "F-16C_50":
     case "F-16D_50":
     case "F-16D_50_NS":
@@ -32,9 +38,14 @@ export default function getModuleCommands(module, waypoints, buttonExtraDelay) {
       return f16.createButtonCommands(waypoints);
     }
     case "FA-18C_hornet":
+    case "FA-18C_hornetPP1":
+    case "FA-18C_hornetPP2":
+    case "FA-18C_hornetPP3":
+    case "FA-18C_hornetPP4":
     case "FA-18E":
     case "FA-18F":
     case "EA-18G": {
+      fa18.slotVariant = module;
       fa18.extraDelay = buttonExtraDelay;
       return fa18.createButtonCommands(waypoints);
     }
@@ -48,21 +59,19 @@ export default function getModuleCommands(module, waypoints, buttonExtraDelay) {
       ah64.slotVariant = "AH-64D_BLK_IIgunner";
       return ah64.createButtonCommands(waypoints);
     }
-    case "A-10C_2":
-    case "A-10C": {
-      a10.extraDelay = buttonExtraDelay;
-      return a10.createButtonCommands(waypoints);
-    }
     case "M-2000C": {
       m2000.extraDelay = buttonExtraDelay;
       return m2000.createButtonCommands(waypoints);
     }
-    case "AV8BNA": {
-      av8b.extraDelay = buttonExtraDelay;
-      return av8b.createButtonCommands(waypoints);
+    case "SA342L":
+    case "SA342M":
+    case "SA342Minigun": {
+      sa342.extraDelay = buttonExtraDelay;
+      return sa342.createButtonCommands(waypoints);
     }
-    case "Ka-50":
-    case "Ka-50_3": {
+    case "ka50WPT":
+    case "ka50TGT":{
+      ka50.slotVariant = module;
       ka50.extraDelay = buttonExtraDelay;
       return ka50.createButtonCommands(waypoints);
     }
@@ -88,6 +97,27 @@ export default function getModuleCommands(module, waypoints, buttonExtraDelay) {
       oh58d.slotVariant = "OH58Dleft-seat";
       return oh58d.createButtonCommands(waypoints);
     }
+    case "AV8BNA_WPT":
+    case "AV8BNA_TRGPT": {
+      av8b.slotVariant = module;
+      av8b.extraDelay = buttonExtraDelay;
+      return av8b.createButtonCommands(waypoints);
+    }
+    case "ch47ADD":
+    case "ch47NEW":
+    case "ch47ALTADD":
+    case "ch47ALTNEW": {
+      ch47f.slotVariant = module;
+      ch47f.extraDelay = buttonExtraDelay;
+      return ch47f.createButtonCommands(waypoints);
+    }
+    case "a10ADD":
+    case "a10NEW": {
+      a10.slotVariant = module;
+      a10.extraDelay = buttonExtraDelay;
+      return a10.createButtonCommands(waypoints);
+    }
+
     default:
       return [];
   }
