@@ -17,6 +17,7 @@ const MuiDialog = ({ isOpen, onResolve, onReject, title, op1, op2 }) => {
   const { module } = useSelector((state) => state.dcsPoint);
   const [rememberChoice, setRememberChoice] = useState(false);
   const dispatch = useDispatch();
+
   const handleRememberChoice = (event) => {
     setRememberChoice(event.target.checked);
   };
@@ -35,10 +36,13 @@ const MuiDialog = ({ isOpen, onResolve, onReject, title, op1, op2 }) => {
 
   return (
     <Dialog open={isOpen} onClose={onReject}>
-      <DialogTitle>{title}</DialogTitle>
+      {/* Center-aligned title */}
+      <DialogTitle sx={{ textAlign: "center" }}>{title}</DialogTitle>
       <Stack>
+        {/* Option buttons */}
         <Button onClick={() => handleOptionSelected(op1)}>{op1}</Button>
         <Button onClick={() => handleOptionSelected(op2)}>{op2}</Button>
+        {/* Remember choice checkbox */}
         <FormGroup sx={{ alignItems: "center" }}>
           <FormControlLabel
             control={
@@ -55,4 +59,26 @@ const MuiDialog = ({ isOpen, onResolve, onReject, title, op1, op2 }) => {
   );
 };
 
+const SimpleDialog = ({ isOpen, onResolve, onReject, title, op1, op2 }) => {
+  const handleOptionSelected = (option) => {
+    onResolve(option);
+  };
+
+  return (
+    <Dialog open={isOpen} onClose={onReject}>
+      {/* Center-aligned title */}
+      <DialogTitle sx={{ textAlign: "center" }}>{title}</DialogTitle>
+      <Stack>
+        {/* Option buttons */}
+        <Button onClick={() => handleOptionSelected(op1)}>{op1}</Button>
+        <Button onClick={() => handleOptionSelected(op2)}>{op2}</Button>
+      </Stack>
+    </Dialog>
+  );
+};
+
+// Exporting the dialogs
 export const TwoOptionsDialog = createModal(MuiDialog);
+export const TwoOptionsSimpleDialog = createModal(SimpleDialog);
+
+
